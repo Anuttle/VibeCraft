@@ -9,7 +9,7 @@ Every block and item already works without a texture: blocks use a plain color, 
 | `public/textures/blocks/` | Block faces, shown in the world, in the player's hand and in the bag |
 | `public/textures/items/` | Icons for tools and materials (and, optionally, to replace a block's icon in the bag) |
 
-After adding files, merge them to `main` as usual; the game is rebuilt and the textures appear. When testing on your own computer with `npm run dev`, restart it after adding files.
+After adding files, commit them to `unstable`, then merge `unstable` into `Stable`; the game is rebuilt and the textures appear. When testing on your own computer with `npm run dev`, restart it after adding files.
 
 ## Image size and style
 

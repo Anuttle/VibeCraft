@@ -8,6 +8,16 @@ A bilingual (English / Latin American Spanish) educational game about the histor
 - **Adding textures:** [docs/TEXTURES.md](docs/TEXTURES.md)
 - **3D models:** [docs/MODELS.md](docs/MODELS.md)
 - **World History Unit 3 alignment:** [docs/UNIT3_ALIGNMENT.md](docs/UNIT3_ALIGNMENT.md)
+- **Student worksheets:** [docs/worksheets/STUDENT_WORKSHEETS.md](docs/worksheets/STUDENT_WORKSHEETS.md), with a [teacher answer key](docs/worksheets/TEACHER_ANSWER_KEY.md)
+
+## Branches
+
+| Branch | Use |
+|---|---|
+| `Stable` | The version students play. Every push to it is checked and published to GitHub Pages. |
+| `unstable` | Where new work goes. Pushes are checked and built but not published. |
+
+To release, merge `unstable` into `Stable`.
 
 ## Development
 

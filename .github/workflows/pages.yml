@@ -3,7 +3,7 @@ name: Check and publish
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [Stable, unstable]
   workflow_dispatch:
 
 permissions:
@@ -23,14 +23,15 @@ jobs:
       - name: Build
         run: bun run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/Stable'
         with:
           path: dist
 
-  # Publishes the game to GitHub Pages from main. Turn Pages on first:
-  # repository Settings → Pages → Source: GitHub Actions.
+  # Publishes the game to GitHub Pages from the Stable branch. Turn Pages on
+  # first: repository Settings → Pages → Source: GitHub Actions. Pushes to
+  # unstable are checked and built but not published.
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/Stable'
     needs: check
     runs-on: ubuntu-latest
     permissions:

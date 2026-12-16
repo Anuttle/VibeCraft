@@ -129,10 +129,11 @@ The game is a set of static files. It needs no server or database.
 
 ### GitHub Pages
 
-The repository includes a workflow that publishes `main`:
+The repository includes a workflow that publishes the `Stable` branch. New work goes to `unstable` first.
 
 1. In GitHub, go to repository **Settings → Pages → Source** and choose **GitHub Actions**.
-2. Merge to `main`. The game appears at `https://<your-account>.github.io/<repository>/`.
+2. In **Settings → Environments → github-pages**, make sure `Stable` is allowed to deploy.
+3. Merge `unstable` into `Stable`. The game appears at `https://<your-account>.github.io/<repository>/`.
 
 ### Anywhere else
 
