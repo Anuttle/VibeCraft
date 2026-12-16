@@ -9,7 +9,13 @@ on:
 permissions:
   contents: read
 
+# One publish at a time, so the two branches never overwrite each other's run.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
+  # Checks the branch or pull request that was pushed.
   check:
     runs-on: ubuntu-latest
     steps:
@@ -22,17 +28,46 @@ jobs:
         run: bun run lint
       - name: Build
         run: bun run build
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/Stable'
-        with:
-          path: dist
 
-  # Publishes the game to GitHub Pages from the Stable branch. Turn Pages on
-  # first: repository Settings → Pages → Source: GitHub Actions. Pushes to
-  # unstable are checked and built but not published.
-  deploy:
-    if: github.ref == 'refs/heads/Stable'
+  # Builds both branches into one site: Stable at the root (the game students
+  # play) and unstable under /unstable/ (a test version with its own saves).
+  # A push to either branch republishes both.
+  # Turn Pages on first: repository Settings → Pages → Source: GitHub Actions,
+  # and allow both branches under Settings → Environments → github-pages.
+  build-site:
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/Stable' || github.ref == 'refs/heads/unstable')
     needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@v4
+        with:
+          ref: Stable
+          path: stable
+      - uses: actions/checkout@v4
+        with:
+          ref: unstable
+          path: unstable
+      - name: Build Stable
+        working-directory: stable
+        run: bun install --frozen-lockfile && bun run build
+      - name: Build unstable
+        working-directory: unstable
+        env:
+          VITE_CHANNEL: unstable
+        run: bun install --frozen-lockfile && bun run build
+      - name: Combine
+        run: |
+          mkdir site
+          cp -r stable/dist/. site/
+          rm -rf site/unstable
+          cp -r unstable/dist site/unstable
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build-site
     runs-on: ubuntu-latest
     permissions:
       pages: write

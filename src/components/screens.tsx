@@ -3,6 +3,7 @@ import { BookOpen, CheckCircle2, ChevronLeft, GraduationCap, Lock, Play, Plus } 
 import { useApp } from "../AppContext";
 import { Lang } from "../i18n/types";
 import { Profile } from "../save/profiles";
+import { IS_TEST_BUILD } from "../save/storage";
 import { CHAPTERS, FREE_BUILD, chapterForBand, freeBuildUnlocked } from "../content/chapters";
 import type { FreeMode } from "../settings/settings";
 import { GlossaryList } from "./Glossary";
@@ -66,6 +67,11 @@ function Title() {
         <span className="h-px flex-1 bg-stone-500" />
       </div>
       <p className="mt-3 font-serif text-lg italic text-stone-300">{app.ui("gameSubtitle")}</p>
+      {IS_TEST_BUILD && (
+        <p className="mx-auto mt-3 w-fit rounded bg-amber-300 px-3 py-1 text-sm font-bold text-stone-900">
+          {app.lang === "es" ? "Versión de prueba" : "Test version"}
+        </p>
+      )}
     </div>
   );
 }

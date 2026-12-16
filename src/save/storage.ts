@@ -1,7 +1,10 @@
 // localStorage can be unavailable (private browsing, managed devices), so every
 // access is guarded and the game keeps working in memory without it.
 
-const PREFIX = "printing-press.";
+// The test build (published under /unstable/) shares the site's address with
+// the real game, so it keeps its saves and settings under its own prefix.
+export const IS_TEST_BUILD = import.meta.env.VITE_CHANNEL === "unstable";
+const PREFIX = IS_TEST_BUILD ? "printing-press-unstable." : "printing-press.";
 
 export function readJson<T>(key: string, fallback: T): T {
   try {
