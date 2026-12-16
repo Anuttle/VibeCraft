@@ -37,7 +37,7 @@ In the teacher panel, **Free build** can be set to:
 
 ## The three settings: mix and match for each group
 
-Open **Teacher** (top right), then enter your PIN. The first time, you create a 4-digit PIN.
+Open **Teacher** (top right), then enter the teacher PIN. The PIN is the same on every device; ask the teacher who manages the game for it.
 
 | Setting | What it changes | Options |
 |---|---|---|

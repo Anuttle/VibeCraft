@@ -7,11 +7,9 @@ import {
   FREE_MODES,
   FreeMode,
   buildGroupLink,
-  getTeacherPin,
-  isEasyPin,
   pinLockRemaining,
   recordPinAttempt,
-  setTeacherPin,
+  TEACHER_PIN,
 } from "../settings/settings";
 import { CHAPTERS } from "../content/chapters";
 import { narrator } from "../audio/narrator";
@@ -31,32 +29,22 @@ interface TeacherPanelProps {
 
 function PinGate({ onUnlocked, onClose }: { onUnlocked: () => void; onClose: () => void }) {
   const app = useApp();
-  const existing = getTeacherPin();
   const [pin, setPin] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!existing) {
-      if (!/^\d{4}$/.test(pin)) setError(app.ui("pinFourDigits"));
-      else if (isEasyPin(pin)) setError(app.ui("easyPin"));
-      else {
-        setTeacherPin(pin);
-        onUnlocked();
-      }
-      return;
-    }
     const wait = pinLockRemaining();
     if (wait > 0) return setError(app.ui("pinLocked", { n: Math.ceil(wait / 1000) }));
-    recordPinAttempt(pin === existing);
-    if (pin === existing) onUnlocked();
+    recordPinAttempt(pin === TEACHER_PIN);
+    if (pin === TEACHER_PIN) onUnlocked();
     else setError(app.ui("wrongPin"));
   };
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3">
       <label htmlFor="teacher-pin" className="text-lg font-semibold text-stone-100">
-        {existing ? app.ui("enterPin") : app.ui("createPin")}
+        {app.ui("enterPin")}
       </label>
       <input
         id="teacher-pin"
@@ -228,26 +216,8 @@ function Settings({ settings, profiles, onPrint, onSave, onClearData, onClose }:
     });
   };
 
-  const [pinIsEasy, setPinIsEasy] = useState(() => isEasyPin(getTeacherPin() ?? ""));
-  const changePin = () => {
-    const pin = window.prompt(app.ui("createPin"));
-    if (pin === null) return;
-    if (!/^\d{4}$/.test(pin)) return window.alert(app.ui("pinFourDigits"));
-    if (isEasyPin(pin)) return window.alert(app.ui("easyPin"));
-    setTeacherPin(pin);
-    setPinIsEasy(false);
-  };
-
   return (
     <div className="flex flex-col gap-6">
-      {pinIsEasy && (
-        <section role="alert" className="flex flex-wrap items-center gap-3 rounded-md border border-amber-500 bg-amber-950/50 p-3 text-amber-100">
-          <span className="flex-1">{app.ui("easyPinWarning")}</span>
-          <button type="button" onClick={changePin} className="min-h-11 rounded-lg bg-rubric-600 px-4 font-bold text-stone-50">
-            {app.ui("changePin")}
-          </button>
-        </section>
-      )}
       <section className="flex flex-col gap-2">
         <h3 className="font-bold text-amber-300">{app.ui("gradeBand")}</h3>
         <Segmented
@@ -349,9 +319,6 @@ function Settings({ settings, profiles, onPrint, onSave, onClearData, onClose }:
             className="min-h-12 rounded-md border border-rose-800 bg-rose-950/40 px-4 text-rose-200"
           >
             {app.ui("clearData")}
-          </button>
-          <button type="button" onClick={changePin} className="min-h-12 rounded-md border border-stone-700 bg-stone-800 px-4 text-stone-200">
-            {app.ui("changePin")}
           </button>
         </div>
       </section>

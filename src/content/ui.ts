@@ -92,21 +92,11 @@ export const UI = {
 
   teacherSettings: { en: "Teacher settings", es: "Ajustes docentes" },
   enterPin: { en: "Enter the teacher PIN", es: "Escribe el PIN docente" },
-  createPin: { en: "Create a 4-digit teacher PIN", es: "Crea un PIN docente de 4 dígitos" },
   pinNote: {
-    en: "The PIN keeps students out of these settings on this device. It is not a password.",
-    es: "El PIN evita que los estudiantes cambien estos ajustes en este dispositivo. No es una contraseña.",
+    en: "The PIN keeps students out of these settings. It is not a password.",
+    es: "El PIN evita que los estudiantes cambien estos ajustes. No es una contraseña.",
   },
   wrongPin: { en: "That PIN is not right.", es: "Ese PIN no es correcto." },
-  pinFourDigits: { en: "The PIN must be 4 digits.", es: "El PIN debe tener 4 dígitos." },
-  easyPin: {
-    en: "That PIN is easy to guess. Choose one that isn't a run (1234), a repeat (1111) or a pair (1212).",
-    es: "Ese PIN es fácil de adivinar. Elige uno que no sea una serie (1234), un número repetido (1111) ni un par (1212).",
-  },
-  easyPinWarning: {
-    en: "This device's PIN is easy for students to guess. Change it to keep them out of these settings.",
-    es: "El PIN de este dispositivo es fácil de adivinar para los estudiantes. Cámbialo para que no entren a estos ajustes.",
-  },
   pinLocked: {
     en: "Too many wrong tries. Wait {n} seconds and try again.",
     es: "Demasiados intentos incorrectos. Espera {n} segundos y vuelve a intentarlo.",
@@ -137,7 +127,6 @@ export const UI = {
     en: "Delete every student name and all progress on this device?",
     es: "¿Borrar todos los nombres y el progreso en este dispositivo?",
   },
-  changePin: { en: "Change PIN", es: "Cambiar PIN" },
   freeMode: { en: "Free build", es: "Construcción libre" },
   freeEarned: { en: "After all chapters", es: "Al terminar los capítulos" },
   freeOpen: { en: "Open to all", es: "Abierta para todos" },

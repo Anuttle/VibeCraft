@@ -43,7 +43,6 @@ export const DEFAULT_SETTINGS: ClassSettings = {
 };
 
 const SETTINGS_KEY = "classSettings";
-const PIN_KEY = "teacherPin";
 
 /**
  * The saved chapter list, plus any chapter added to the game since it was
@@ -127,27 +126,9 @@ export function buildGroupLink(settings: ClassSettings): string {
   return `${window.location.origin}${window.location.pathname}?${params.toString()}`;
 }
 
-// The PIN only keeps students out of the teacher panel on a shared device.
-// It is stored on the device and is not a security boundary.
-export function getTeacherPin(): string | null {
-  return readJson<string | null>(PIN_KEY, null);
-}
-
-export function setTeacherPin(pin: string): void {
-  writeJson(PIN_KEY, pin);
-}
-
-/**
- * PINs students would guess first: one digit repeated (1111), a run up or down
- * (1234, 9876) or a repeated pair (1212).
- */
-export function isEasyPin(pin: string): boolean {
-  if (!/^\d{4}$/.test(pin)) return false;
-  const d = [...pin].map(Number);
-  const steps = d.slice(1).map((x, i) => x - d[i]);
-  if (steps.every((s) => s === steps[0]) && Math.abs(steps[0]) <= 1) return true;
-  return pin.slice(0, 2) === pin.slice(2);
-}
+// The PIN only keeps students out of the teacher panel. It is the same on
+// every device and is not a security boundary: it ships in the game's code.
+export const TEACHER_PIN = "9247";
 
 // After too many wrong tries the PIN box pauses, so it can't be guessed by
 // trying every number. Saved, so reloading the page doesn't reset it.
