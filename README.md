@@ -14,8 +14,10 @@ A bilingual (English / Latin American Spanish) educational game about the histor
 
 | Branch | Use |
 |---|---|
-| `Stable` | The version students play. Every push to it is checked and published to GitHub Pages. |
-| `unstable` | Where new work goes. Pushes are checked and built but not published. |
+| `Stable` | The version students play, published at the site's main address. |
+| `unstable` | Where new work goes. It is published as a test version under `/unstable/`, with its own saves and settings and a "Test version" badge. |
+
+A push to either branch rebuilds and republishes both.
 
 To release, merge `unstable` into `Stable`.
 
